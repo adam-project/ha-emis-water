@@ -1,0 +1,17 @@
+{
+  "domain": "emis_water",
+  "name": "eMIS – spotřeba vody",
+  "codeowners": [
+    "@adam-project"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "recorder"
+  ],
+  "documentation": "https://github.com/adam-project/ha-emis-water",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/adam-project/ha-emis-water/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

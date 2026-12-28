@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Portál eMIS – spotřeba vody",
+        "description": "Přihlaste se stejným účtem jako na portálu eMIS svého vodárenského podniku.",
+        "data": {
+          "base_url": "Adresa portálu",
+          "username": "Uživatelské jméno",
+          "password": "Heslo"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Přihlásit znovu",
+        "description": "Portál odmítl uložené heslo pro {username}.",
+        "data": {
+          "password": "Heslo"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Portál odmítl jméno nebo heslo.",
+      "cannot_connect": "Portál je nedostupný nebo se změnila jeho přihlašovací stránka."
+    },
+    "abort": {
+      "already_configured": "Tento účet už je nastavený.",
+      "reauth_successful": "Přihlášení obnoveno."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_data": {
+        "name": "Poslední data"
+      },
+      "last_day": {
+        "name": "Spotřeba poslední celý den"
+      },
+      "month": {
+        "name": "Spotřeba tento měsíc"
+      },
+      "previous_month": {
+        "name": "Spotřeba minulý měsíc"
+      },
+      "last_day_cost": {
+        "name": "Cena poslední celý den"
+      },
+      "month_cost": {
+        "name": "Cena tento měsíc"
+      },
+      "previous_month_cost": {
+        "name": "Cena minulý měsíc"
+      },
+      "price": {
+        "name": "Cena vody"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ceny vody",
+        "description": "Ceny bez DPH, tak jak jsou na faktuře.",
+        "data": {
+          "price_water": "Vodné (Kč/m³)",
+          "price_sewage": "Stočné (Kč/m³)",
+          "fixed_water_per_day": "Pevná složka vodného (Kč/den)",
+          "fixed_sewage_per_day": "Pevná složka stočného (Kč/den)",
+          "vat_percent": "DPH (%)"
+        }
+      }
+    }
+  }
+}

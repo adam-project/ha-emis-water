@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "eMIS water portal",
+        "description": "Sign in with the same account you use on the water utility's eMIS portal.",
+        "data": {
+          "base_url": "Portal address",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The portal refused the stored password for {username}.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The portal refused the username or password.",
+      "cannot_connect": "The portal could not be reached or its login page has changed."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_data": {
+        "name": "Latest data"
+      },
+      "last_day": {
+        "name": "Consumption last full day"
+      },
+      "month": {
+        "name": "Consumption this month"
+      },
+      "previous_month": {
+        "name": "Consumption last month"
+      },
+      "last_day_cost": {
+        "name": "Cost last full day"
+      },
+      "month_cost": {
+        "name": "Cost this month"
+      },
+      "previous_month_cost": {
+        "name": "Cost last month"
+      },
+      "price": {
+        "name": "Water price"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Water prices",
+        "description": "Prices without VAT, as printed on the invoice.",
+        "data": {
+          "price_water": "Water (Kč/m³)",
+          "price_sewage": "Sewage (Kč/m³)",
+          "fixed_water_per_day": "Fixed water charge (Kč/day)",
+          "fixed_sewage_per_day": "Fixed sewage charge (Kč/day)",
+          "vat_percent": "VAT (%)"
+        }
+      }
+    }
+  }
+}
