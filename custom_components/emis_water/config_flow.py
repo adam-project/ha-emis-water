@@ -50,8 +50,6 @@ class EmisConfigFlow(ConfigFlow, domain=DOMAIN):
         except (EmisError, aiohttp.ClientError, TimeoutError):
             _LOGGER.exception("Portal login failed")
             return "cannot_connect"
-        finally:
-            await session.close()
         return None
 
     async def async_step_user(

@@ -22,6 +22,11 @@ CURVE_PAGE = "Site_Energie.aspx"
 USERNAME_SUFFIX = "TextBoxIdentifiant"
 PASSWORD_SUFFIX = "TextBoxMotDePasse"
 SUBMIT_SUFFIX = "ButtonConnexion"
+LANGUAGE_SUFFIX = "DropDownListLangues"
+
+# The portal formats dates by the request language; the parser expects Czech.
+LANGUAGE = "cs"
+HEADERS = {"Accept-Language": "cs-CZ,cs;q=0.9"}
 
 _INPUT_RE = re.compile(r"<input\b[^>]*>", re.IGNORECASE)
 _ATTR_RE = re.compile(r"""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
@@ -32,6 +37,8 @@ _ROW_RE = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 _TAG_RE = re.compile(r"<[^>]+>")
+_SELECT_NAME_RE = re.compile(r'<select\b[^>]*\bname="([^"]+)"', re.IGNORECASE)
+_LABEL_CELL = "TableauEnergieLabel"
 
 
 class EmisError(Exception):
@@ -82,13 +89,20 @@ def build_login_form(page: str, username: str, password: str) -> dict[str, str]:
                 found.add("submit")
         elif kind in ("hidden", "text"):
             form[name] = attrs.get("value", "")
+    for name in _SELECT_NAME_RE.findall(page):
+        if name.endswith(LANGUAGE_SUFFIX):
+            form[html.unescape(name)] = LANGUAGE
     if found != {"user", "password", "submit"}:
         raise EmisError("Login form not recognised; the portal may have changed")
     return form
 
 
 def parse_readings(page: str) -> list[Reading]:
-    """Extract the hourly readings from a consumption-curve page."""
+    """Extract the hourly readings from a consumption-curve page.
+
+    Raises EmisError when the page has data rows but none could be read, so
+    a changed page format is reported instead of looking like "no data".
+    """
     readings = []
     for day, month, year, hour, minute, cell in _ROW_RE.findall(page):
         text = html.unescape(_TAG_RE.sub("", cell))
@@ -105,6 +119,8 @@ def parse_readings(page: str) -> list[Reading]:
                 litres,
             )
         )
+    if not readings and page.count(_LABEL_CELL) > 0 and not _ROW_RE.search(page):
+        raise EmisError("Consumption table found but its rows were not understood")
     return readings
 
 
@@ -129,11 +145,15 @@ class EmisClient:
 
     async def login(self) -> None:
         """Log in; raises EmisAuthError when the credentials are refused."""
-        async with self._session.get(self._url(LOGIN_PAGE)) as resp:
+        async with self._session.get(
+            self._url(LOGIN_PAGE), headers=HEADERS
+        ) as resp:
             resp.raise_for_status()
             page = await resp.text()
         form = build_login_form(page, self._username, self._password)
-        async with self._session.post(self._url(LOGIN_PAGE), data=form) as resp:
+        async with self._session.post(
+            self._url(LOGIN_PAGE), data=form, headers=HEADERS
+        ) as resp:
             resp.raise_for_status()
             if LOGIN_PAGE.lower() in resp.url.name.lower():
                 raise EmisAuthError("Login refused")
@@ -143,7 +163,7 @@ class EmisClient:
         params = {"Affichage": "CourbeMois", "Annee": str(year), "Mois": f"{month:02d}"}
         for attempt in (1, 2):
             async with self._session.get(
-                self._url(CURVE_PAGE), params=params
+                self._url(CURVE_PAGE), params=params, headers=HEADERS
             ) as resp:
                 resp.raise_for_status()
                 on_login_page = LOGIN_PAGE.lower() in resp.url.name.lower()
